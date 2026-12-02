@@ -4,7 +4,7 @@ from django.contrib.auth import login
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.contrib.auth.views import redirect_to_login
-from django.db.models import Q
+from django.db.models import Count, Q
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse, reverse_lazy
 from django.views.generic import CreateView, DetailView, TemplateView, UpdateView, View,DeleteView
@@ -114,7 +114,14 @@ class OutfitDetailView(SavedIdsMixin, DetailView):
 def profile_search(request):
     query = request.GET.get("query", "").strip()
     if not query:
-        return render(request, "profile_search.html")
+        # Suggest the most active creators (those with the most outfits) so users can jump right in.
+        recommended = (
+            UserProfile.objects.select_related("user")
+            .annotate(outfit_count=Count("outfits"))
+            .filter(outfit_count__gt=0)
+            .order_by("-outfit_count", "user__username")[:6]
+        )
+        return render(request, "profile_search.html", {"recommended": recommended})
 
     profiles = list(
         UserProfile.objects.select_related("user").filter(user__username__icontains=query)

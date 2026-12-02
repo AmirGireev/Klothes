@@ -1,37 +1,51 @@
 {% extends 'base.html' %}
 
 {% block content %}
-    <h1>Search Preferences</h1>
+    <div class="page-head">
+        <span class="eyebrow">Find your look</span>
+        <h1>Search Preferences</h1>
+        <p class="muted">Pick any combination of filters, or leave everything on "All" to browse every outfit.</p>
+    </div>
 
-    <form action="{% url 'pages:results' %}" method="get">
-        <label for="sex">Gender:</label>
-        <select id="sex" name="sex">
-            <option value="">All</option>
-            {% for value in sex_options %}<option value="{{ value }}">{{ value }}</option>{% endfor %}
-        </select>
-        <br><br>
+    <div class="card">
+        <form action="{% url 'pages:results' %}" method="get">
+            <div class="form-grid">
+                <div>
+                    <label for="sex">Gender</label>
+                    <select id="sex" name="sex">
+                        <option value="">All</option>
+                        {% for value in sex_options %}<option value="{{ value }}">{{ value }}</option>{% endfor %}
+                    </select>
+                </div>
 
-        <label for="weather">Weather:</label>
-        <select id="weather" name="weather">
-            <option value="">All</option>
-            {% for value in weather_options %}<option value="{{ value }}">{{ value }}</option>{% endfor %}
-        </select>
-        <br><br>
+                <div>
+                    <label for="weather">Weather</label>
+                    <select id="weather" name="weather">
+                        <option value="">All</option>
+                        {% for value in weather_options %}<option value="{{ value }}">{{ value }}</option>{% endfor %}
+                    </select>
+                </div>
 
-        <label for="style">Style:</label>
-        <select id="style" name="style">
-            <option value="">All</option>
-            {% for value in style_options %}<option value="{{ value }}">{{ value }}</option>{% endfor %}
-        </select>
-        <br><br>
+                <div>
+                    <label for="style">Style</label>
+                    <select id="style" name="style">
+                        <option value="">All</option>
+                        {% for value in style_options %}<option value="{{ value }}">{{ value }}</option>{% endfor %}
+                    </select>
+                </div>
 
-        <label for="color">Color:</label>
-        <select id="color" name="color">
-            <option value="">All</option>
-            {% for value in color_options %}<option value="{{ value }}">{{ value }}</option>{% endfor %}
-        </select>
-        <br><br>
+                <div>
+                    <label for="color">Color</label>
+                    <select id="color" name="color">
+                        <option value="">All</option>
+                        {% for value in color_options %}<option value="{{ value }}">{{ value }}</option>{% endfor %}
+                    </select>
+                </div>
+            </div>
 
-        <button class="btn" type="submit">Search</button>
-    </form>
+            <div class="row" style="margin-top: 22px;">
+                <button class="btn btn-lg" type="submit">Search</button>
+            </div>
+        </form>
+    </div>
 {% endblock %}

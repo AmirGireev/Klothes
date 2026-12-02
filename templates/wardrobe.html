@@ -1,10 +1,13 @@
 {% extends 'base.html' %}
 
 {% block content %}
-    <h2>My Virtual Wardrobe ({{ profile.user.username }})</h2>
-    <p class="muted">Your saved outfits!</p>
+    <div class="page-head">
+        <span class="eyebrow">Saved looks</span>
+        <h2>My Virtual Wardrobe ({{ profile.user.username }})</h2>
+        <p class="muted">Your saved outfits!</p>
+    </div>
 
-    <div class="row" style="margin-bottom: 12px;">
+    <div class="row">
         {% if request.GET.next %}
             <a class="btn btn-secondary" href="{{ request.GET.next }}">Back</a>
         {% else %}
@@ -15,14 +18,16 @@
     <div class="divider"></div>
 
     {% if saved_outfits %}
-        <div class="grid">
+        <div class="grid-cards">
             {% for outfit in saved_outfits %}
                 {% include '_outfit_card.html' with next_url=request.GET.next %}
             {% endfor %}
         </div>
     {% else %}
-        <div class="card">
-            <p class="muted" style="margin: 0;">No saved outfits yet.</p>
+        <div class="card empty">
+            <h3>Nothing here yet</h3>
+            <p class="muted">No saved outfits yet. Browse some looks and add your favourites.</p>
+            <a class="btn" href="{% url 'pages:search' %}">Find outfits</a>
         </div>
     {% endif %}
 {% endblock %}

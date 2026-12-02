@@ -1,13 +1,16 @@
 {% extends 'base.html' %}
 
 {% block content %}
-    <h2>Create account</h2>
+    <div class="page-head">
+        <span class="eyebrow">Join Klothes</span>
+        <h2>Create account</h2>
+    </div>
 
-    <div class="card">
+    <div class="card form-card">
         <form method="post">
             {% csrf_token %}
             {{ form.as_p }}
-            <div class="row" style="margin-top: 12px;">
+            <div class="row" style="margin-top: 6px;">
                 <button class="btn" type="submit">Sign up</button>
                 <a class="btn btn-secondary" href="{% url 'pages:login' %}">I already have an account</a>
             </div>

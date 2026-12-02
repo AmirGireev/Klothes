@@ -1,16 +1,46 @@
 {% extends 'base.html' %}
 
 {% block content %}
-    <h2>Search for profiles</h2>
+    <div class="page-head">
+        <span class="eyebrow">Community</span>
+        <h2>Search for profiles</h2>
+        <p class="muted">Look up a creator by username to see their outfits.</p>
+    </div>
 
-    <div class="card">
+    <div class="card form-card">
         <form action="{% url 'pages:profile_search' %}" method="get">
-            <label for="query">Username:</label>
+            <label for="query">Username</label>
             <input id="query" type="text" name="query" placeholder="e.g. fashionalex" required>
-            <div class="row" style="margin-top: 12px;">
+            <div class="row" style="margin-top: 18px;">
                 <button class="btn" type="submit">Search</button>
                 <a class="btn btn-secondary" href="{% url 'pages:landing' %}">Back</a>
             </div>
         </form>
     </div>
+
+    {% if recommended %}
+        <div class="divider"></div>
+
+        <h3>Recommended profiles</h3>
+        <p class="muted">Popular creators &ndash; jump straight to their outfits.</p>
+
+        <div class="grid-cards">
+            {% for profile in recommended %}
+                <a class="card card-feature recommended" href="{% url 'pages:profile_detail' username=profile.user.username %}">
+                    <div class="row" style="flex-wrap: nowrap;">
+                        {% if profile.profile_picture %}
+                            <img class="avatar avatar-sm" src="{{ profile.profile_picture.url }}" alt="">
+                        {% else %}
+                            <div class="avatar avatar-sm avatar-fallback">{{ profile.user.username|first|upper }}</div>
+                        {% endif %}
+                        <div>
+                            <h3 style="margin-bottom: 6px;">{{ profile.user.username }}</h3>
+                            <span class="muted" style="font-size: 13px;">{{ profile.outfit_count }} outfit{{ profile.outfit_count|pluralize }}</span>
+                            {% if profile.style %}<span class="tag" style="margin-left: 6px;">{{ profile.style }}</span>{% endif %}
+                        </div>
+                    </div>
+                </a>
+            {% endfor %}
+        </div>
+    {% endif %}
 {% endblock %}

@@ -1,29 +1,32 @@
 {% extends 'base.html' %}
 
 {% block content %}
-    <div class="grid">
-        <div>
+    <div class="grid detail">
+        <div class="detail-media">
             {% if outfit.image %}
                 <img class="img" src="{{ outfit.image.url }}" alt="{{ outfit }}">
             {% endif %}
         </div>
 
         <div>
+            <span class="eyebrow">Outfit</span>
             <h2>{{ outfit }}</h2>
             <p class="muted">
-                By: <a class="plain-link" href="{% url 'pages:profile_detail' username=outfit.owner.user.username %}"><strong>{{ outfit.owner.user.username }}</strong></a>
+                by <a class="plain-link" href="{% url 'pages:profile_detail' username=outfit.owner.user.username %}"><strong>{{ outfit.owner.user.username }}</strong></a>
             </p>
 
-            <div class="row" style="gap: 6px; margin-bottom: 12px;">
+            <div class="tags" style="margin-bottom: 16px;">
                 {% if outfit.style_genre %}<span class="tag">{{ outfit.style_genre }}</span>{% endif %}
-                {% if outfit.color %}<span class="tag">{{ outfit.color }}</span>{% endif %}
-                {% if outfit.weather_suitability %}<span class="tag">{{ outfit.weather_suitability }}</span>{% endif %}
-                {% if outfit.sex %}<span class="tag">{{ outfit.sex }}</span>{% endif %}
+                {% if outfit.color %}<span class="tag tag-soft">{{ outfit.color }}</span>{% endif %}
+                {% if outfit.weather_suitability %}<span class="tag tag-soft">{{ outfit.weather_suitability }}</span>{% endif %}
+                {% if outfit.sex %}<span class="tag tag-soft">{{ outfit.sex }}</span>{% endif %}
             </div>
 
-            <p class="muted">{{ outfit.description|default:"No description." }}</p>
+            <p class="muted" style="font-size: 16px;">{{ outfit.description|default:"No description." }}</p>
 
-            <div class="row" style="margin-top: 16px;">
+            <div class="divider"></div>
+
+            <div class="row">
                 {% if user.is_authenticated %}
                     {% if outfit.pk in saved_ids %}
                         <form method="post" action="{% url 'pages:remove_from_wardrobe' pk=outfit.pk %}">
@@ -41,9 +44,9 @@
                 {% else %}
                     <a class="btn" href="{% url 'pages:login' %}?next={{ request.get_full_path|urlencode }}">Log in to save</a>
                 {% endif %}
-                
+
                 {% if outfit.owner.user == request.user %}
-                    <a href="{% url 'pages:delete_outfit' pk=outfit.pk %}" class="btn" style="background-color: #dc3545; color: white;">Delete Outfit</a>
+                    <a href="{% url 'pages:delete_outfit' pk=outfit.pk %}" class="btn btn-delete">Delete Outfit</a>
                 {% endif %}
 
                 <a class="btn btn-secondary" href="javascript:history.back()">Back</a>
